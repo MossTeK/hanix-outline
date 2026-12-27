@@ -47,6 +47,9 @@
         schemaVersion = 1;
         appId = "hanix.outline";
         instanceId = "outline";
+        title = "Outline";
+        description = "Team wiki and knowledge base.";
+        sourceRevision = if self ? rev then self.rev else if self ? dirtyRev then self.dirtyRev else "uncommitted";
         version = "1.13.4";
         systems = [ system ];
         capabilities = { web = true; sso = true; storage = true; vip = true; };
