@@ -1,0 +1,16 @@
+{
+  "appIcons": [
+    {
+      "id": "outline",
+      "name": "Outline",
+      "source": "https://github.com/simple-icons/simple-icons/blob/develop/icons/outline.svg",
+      "upstream": "https://www.getoutline.com",
+      "blob_sha": "d38de7ca5d0f7a457f95f0c64f4bf28f9b0d1b33",
+      "license": {
+        "type": "Not specified in source metadata; check upstream"
+      },
+      "brand_guidelines": null,
+      "modification": "SVG path retained; root fill set to brand color or contrast-neutral fill."
+    }
+  ]
+}

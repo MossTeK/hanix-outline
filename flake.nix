@@ -40,8 +40,14 @@
             --volume "$2:/var/lib/outline/data" ${imageTag}
         '';
       };
+      iconPackage = pkgs.runCommand "hanix-outline-icon" { } ''
+        install -Dm444 ${./assets/hanix-app.svg} "$out/share/hanix/icon.svg"
+      '';
+      lightIconPackage = pkgs.runCommand "hanix-outline-light-icon" { } ''
+        install -Dm444 ${./assets/hanix-app-light.svg} "$out/share/hanix/icon.svg"
+      '';
     in {
-      packages.${system}.default = package;
+      packages.${system} = { default = package; hanixIcon = iconPackage; hanixIconLight = lightIconPackage; };
       nixosModules.default = ./module.nix;
       hanixApps.outline = {
         schemaVersion = 1;
@@ -49,6 +55,10 @@
         instanceId = "outline";
         title = "Outline";
         description = "Team wiki and knowledge base.";
+        icon = "/assets/apps/outline.svg";
+        lightIcon = "/assets/apps/light/outline.svg";
+        iconAsset = iconPackage;
+        lightIconAsset = lightIconPackage;
         sourceRevision = if self ? rev then self.rev else if self ? dirtyRev then self.dirtyRev else "uncommitted";
         version = "1.13.4";
         systems = [ system ];
@@ -68,6 +78,8 @@
       };
       checks.${system}.application = pkgs.runCommand "hanix-outline-application" { } ''
         test -x ${package}/bin/hanix-outline
+        test -s ${iconPackage}/share/hanix/icon.svg
+        test -s ${lightIconPackage}/share/hanix/icon.svg
         grep -Fq 'DATABASE_URL=/s#@[^/]+:5432/#@$3:5432/#' ${./flake.nix}
         grep -Fq "trap 'exit 0' TERM INT" ${./flake.nix}
         grep -Fq -- '--env NODE_EXTRA_CA_CERTS=/tmp/hanix-ca-bundle.crt' ${./flake.nix}
